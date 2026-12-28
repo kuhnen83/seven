@@ -40,7 +40,7 @@ body{margin:0;font-family:Arial,sans-serif;background:#eef4f9;color:#202124}.wra
 @media(max-width:700px){
   .content>.step.active,.content>#ok.active{min-height:calc(100svh - 110px)}
 }
-</style>
+.mattress-note{display:block;font-size:11px;line-height:1.35;color:#526273;margin:3px 0 0 24px}.variant s{color:#7b8794;font-weight:500}.variant b{color:#0f4c81;white-space:nowrap}</style>
 </head>
 <body>
 <div id="agendaClosedOverlay" class="agenda-closed-overlay"><div class="agenda-closed-card"><div class="agenda-closed-icon">🔒</div><h2>Agenda temporariamente fechada</h2><p>No momento, a Seven está com a agenda fechada para novos agendamentos.</p><p>Entre em contato pelo WhatsApp para consultar disponibilidade.</p><a href="https://wa.me/5548996782471" target="_blank" rel="noopener">💬 Falar com a Seven pelo WhatsApp</a></div></div>
@@ -63,11 +63,14 @@ body{margin:0;font-family:Arial,sans-serif;background:#eef4f9;color:#202124}.wra
 <label class="variant"><span><input type="radio" name="sv" value="429" data-name="Sofá até 5,65 m" data-dur="120"> Até 5,65 m</span><span>De <s>R$ 858,00</s> por <b>R$ 429,00</b></span></label>
 <div class="qty pillow-extra"><label for="almExtra"><input type="checkbox" id="almExtra"> Almofadas soltas extras (não essenciais) — R$ 9,90 cada</label><input id="qAlm" type="number" min="1" max="30" value="1" inputmode="numeric"></div>
 </div></div>
-<div class="service service-card"><label><input type="checkbox" id="col"><span class="service-icon">🛏️</span><span class="service-name">Colchões</span><span class="service-count">4 opções</span></label><div id="cvs" class="variants">
-<label class="variant"><span><input type="radio" name="cv" value="129" data-name="Colchão solteiro" data-dur="90"> Solteiro</span><b>R$ 129,00</b></label>
-<label class="variant"><span><input type="radio" name="cv" value="149" data-name="Colchão casal" data-dur="90"> Casal</span><b>R$ 149,00</b></label>
-<label class="variant"><span><input type="radio" name="cv" value="169" data-name="Colchão Queen" data-dur="90"> Queen</span><b>R$ 169,00</b></label>
-<label class="variant"><span><input type="radio" name="cv" value="189" data-name="Colchão King" data-dur="90"> King</span><b>R$ 189,00</b></label></div></div>
+<div class="service service-card"><label><input type="checkbox" id="col"><span class="service-icon">🛏️</span><span class="service-name">Colchões</span><span class="service-count">7 opções</span></label><div id="cvs" class="variants">
+<label class="variant"><span><input type="radio" name="cv" value="169" data-name="Colchão solteiro com laterais" data-dur="90"> Colchão Solteiro com laterais</span><span>De <s>R$ 338,00</s> por <b>R$ 169,00</b></span></label>
+<label class="variant"><span><input type="radio" name="cv" value="189" data-name="Colchão casal com laterais" data-dur="90"> Colchão Casal com laterais</span><span>De <s>R$ 378,00</s> por <b>R$ 189,00</b></span></label>
+<label class="variant"><span><input type="radio" name="cv" value="209" data-name="Colchão Queen com laterais" data-dur="90"> Colchão Queen com laterais <small class="mattress-note">Proteção contra líquidos e sujeira com produtos profissionais de alta durabilidade.</small></span><span>De <s>R$ 418,00</s> por <b>R$ 209,00</b></span></label>
+<label class="variant"><span><input type="radio" name="cv" value="229" data-name="Colchão King com laterais" data-dur="90"> Colchão King com laterais <small class="mattress-note">Proteção contra líquidos e sujeira com produtos profissionais de alta durabilidade.</small></span><span>De <s>R$ 458,00</s> por <b>R$ 229,00</b></span></label>
+<label class="variant"><span><input type="radio" name="cv" value="49" data-name="Base da cama" data-dur="60"> Base da cama</span><span>De <s>R$ 98,00</s> por <b>R$ 49,00</b></span></label>
+<label class="variant"><span><input type="radio" name="cv" value="129" data-name="Colchão de bebê com laterais" data-dur="60"> Colchão de bebê com laterais</span><span>De <s>R$ 258,00</s> por <b>R$ 129,00</b></span></label>
+<label class="variant"><span><input type="radio" name="cv" value="179" data-name="Colchão viúva com laterais" data-dur="90"> Colchão Viúva com laterais</span><span>De <s>R$ 358,00</s> por <b>R$ 179,00</b></span></label></div></div>
 <div class="service service-card"><label><input type="checkbox" id="pol"><span class="service-icon">🪑</span><span class="service-name">Poltronas</span><span class="service-count">Por quantidade</span></label><div id="polq" class="qty"><label for="qpol">Quantidade (R$ 68,00 cada)</label><input id="qpol" type="number" min="1" max="20" value="1" inputmode="numeric"></div></div>
 <div class="service service-card"><label><input type="checkbox" id="cad"><span class="service-icon">🪑</span><span class="service-name">Cadeiras</span><span class="service-count">Por quantidade</span></label><div id="cadq" class="qty"><label for="qcad">Quantidade (R$ 24,00 cada)</label><input id="qcad" type="number" min="1" max="50" value="1" inputmode="numeric"></div></div>
 
