@@ -40,6 +40,74 @@ body{margin:0;font-family:Arial,sans-serif;background:#eef4f9;color:#202124}.wra
 @media(max-width:700px){
   .content>.step.active,.content>#ok.active{min-height:calc(100svh - 110px)}
 }
+
+/* ===== Modal de seleção de serviços Seven ===== */
+#s1 .service-mobile-grid .service-card>.variants,
+#s1 .service-mobile-grid .service-card>.qty.carpete-box{display:none!important}
+.seven-service-modal{display:none!important;position:fixed!important;inset:0!important;z-index:6000!important;align-items:center!important;justify-content:center!important;padding:10px!important;box-sizing:border-box!important;background:rgba(7,16,37,.72)!important;backdrop-filter:blur(3px)!important}
+.seven-service-modal.active{display:flex!important}
+.seven-service-modal-panel{display:flex!important;flex-direction:column!important;width:min(780px,96vw)!important;max-height:min(92vh,900px)!important;max-height:min(92dvh,900px)!important;overflow:hidden!important;background:#f7f8fc!important;border-radius:20px!important;box-shadow:0 20px 65px #0005!important;color:#14213a!important}
+.seven-modal-header{position:relative!important;display:flex!important;align-items:center!important;min-height:56px!important;padding:12px 16px!important;background:#fff!important;border-bottom:1px solid #e3e8f0!important;box-sizing:border-box!important}
+.seven-modal-close{flex:0 0 32px!important;width:32px!important;height:32px!important;padding:0!important;border:1px solid #e0e5ed!important;border-radius:50%!important;background:#fff!important;color:#17233a!important;font-size:24px!important;line-height:1!important}
+.seven-modal-heading{display:flex!important;flex-direction:column!important;gap:3px!important;padding-left:10px!important;min-width:0!important}
+.seven-modal-heading strong{font-size:15px!important;color:#14213a!important}
+.seven-modal-heading small{font-size:11px!important;color:#6b778b!important}
+.seven-modal-progress{position:absolute!important;bottom:0!important;left:0!important;right:0!important;height:3px!important;background:#e8edf5!important}
+.seven-modal-progress span{display:block!important;width:25%!important;height:100%!important;background:#1d4ed8!important}
+.seven-modal-tabs{display:flex!important;flex:0 0 auto!important;gap:7px!important;padding:12px 14px!important;overflow-x:auto!important;white-space:nowrap!important;background:#f7f8fc!important;scrollbar-width:thin!important}
+.seven-modal-tab{display:inline-flex!important;flex:0 0 auto!important;align-items:center!important;gap:7px!important;padding:9px 13px!important;border:1px solid #dfe5ee!important;border-radius:24px!important;background:#fff!important;color:#536075!important;font-size:12px!important;font-weight:800!important}
+.seven-modal-tab.active{background:#0b1730!important;color:#fff!important;border-color:#0b1730!important}
+.seven-modal-scroll{flex:1 1 auto!important;min-height:0!important;overflow-y:auto!important;overscroll-behavior:contain!important;padding:8px 14px 16px!important;box-sizing:border-box!important}
+.seven-modal-promo{margin:2px 0 14px!important;color:#56647b!important;font-size:11px!important;font-weight:700!important}
+.seven-modal-promo::before{content:"";display:inline-block}
+.seven-modal-scroll h3{margin:0 0 7px!important;color:#14213a!important;font-size:17px!important;font-weight:900!important}
+.seven-modal-help{margin:0 0 13px!important;color:#788398!important;font-size:11px!important;line-height:1.45!important}
+.seven-modal-options{display:block!important;width:100%!important;min-width:0!important}
+#sevenServiceModal .seven-modal-options>.variants{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px!important;width:100%!important;margin:0!important;box-sizing:border-box!important}
+#sevenServiceModal .seven-modal-options>.qty.carpete-box{display:flex!important;width:100%!important;margin:0!important;box-sizing:border-box!important}
+#sevenServiceModal .seven-modal-options .variant{display:flex!important;flex-direction:column!important;align-items:stretch!important;justify-content:space-between!important;min-width:0!important;min-height:86px!important;box-sizing:border-box!important;margin:0!important;padding:10px!important;border:1px solid #e0e6ef!important;border-radius:13px!important;background:#fff!important;box-shadow:0 2px 7px #0b173008!important;gap:8px!important}
+#sevenServiceModal .seven-modal-options .variant>label{display:flex!important;flex-direction:column!important;align-items:flex-start!important;gap:5px!important;width:100%!important;min-width:0!important;margin:0!important;font-size:11px!important;line-height:1.35!important;color:#15223a!important}
+#sevenServiceModal .seven-modal-options .variant>label>span{display:block!important;width:100%!important;min-width:0!important}
+#sevenServiceModal .seven-modal-options .variant>label>span:first-child{font-weight:800!important}
+#sevenServiceModal .seven-modal-options .variant s{font-size:9px!important;color:#8792a4!important}
+#sevenServiceModal .seven-modal-options .variant b{font-size:13px!important;color:#14213a!important}
+#sevenServiceModal .seven-modal-options .variant input[type=checkbox],
+#sevenServiceModal .seven-modal-options .variant input[type=radio]{width:auto!important;margin:0 4px 0 0!important}
+#sevenServiceModal .seven-modal-options .variant.multi-qty-item{gap:7px!important}
+#sevenServiceModal .seven-modal-options .variant.multi-qty-item .item-qty{display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:flex-end!important;gap:4px!important;width:100%!important;margin:0!important;padding:0!important;background:transparent!important}
+#sevenServiceModal .seven-modal-options .variant.multi-qty-item .item-qty::before{content:"Qtd."!important;margin-right:auto!important;color:#6b778b!important;font-size:10px!important;font-weight:700!important}
+#sevenServiceModal .seven-modal-options .variant.multi-qty-item .item-qty-value{flex:0 0 32px!important;width:32px!important;min-width:32px!important;padding:5px 1px!important;text-align:center!important;font-size:11px!important}
+#sevenServiceModal .seven-modal-options .variant.multi-qty-item .qty-minus,
+#sevenServiceModal .seven-modal-options .variant.multi-qty-item .qty-plus{display:inline-flex!important;flex:0 0 27px!important;width:27px!important;min-width:27px!important;height:27px!important;align-items:center!important;justify-content:center!important;padding:0!important;border-radius:50%!important;background:#eaf0ff!important;color:#1d4ed8!important;font-size:16px!important}
+#sevenServiceModal .seven-modal-options>.variants>.show-more-options{grid-column:1/-1!important;width:100%!important}
+#sevenServiceModal .seven-modal-options>.variants>.qty{grid-column:1/-1!important;display:flex!important;align-items:center!important;justify-content:space-between!important;width:100%!important;box-sizing:border-box!important;margin:0!important}
+#sevenServiceModal .seven-modal-options>.variants>.mattress-note{grid-column:1/-1!important}
+#sevenServiceModal .seven-modal-options .carpete-fields{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:12px!important}
+#sevenServiceModal .seven-modal-options .carpete-fields input{max-width:100px!important}
+#sevenServiceModal .seven-modal-footer{display:flex!important;flex:0 0 auto!important;align-items:center!important;justify-content:space-between!important;gap:12px!important;padding:12px 15px!important;border-top:1px solid #e0e6ef!important;background:#fff!important;box-sizing:border-box!important}
+.seven-modal-total{display:flex!important;flex-direction:column!important;gap:3px!important}
+.seven-modal-total small{font-size:9px!important;letter-spacing:1px!important;font-weight:800!important;color:#7b879a!important}
+.seven-modal-total strong{font-size:19px!important;color:#101c32!important}
+.seven-modal-continue{min-width:120px!important;padding:12px 16px!important;border-radius:24px!important;background:#1d4ed8!important;color:#fff!important;font-size:12px!important;box-shadow:0 5px 15px #1d4ed833!important}
+@media(max-width:520px){
+ .seven-service-modal{padding:8px!important}
+ .seven-service-modal-panel{width:96vw!important;max-height:92vh!important;max-height:92dvh!important;border-radius:17px!important}
+ .seven-modal-header{padding:10px 13px!important}
+ .seven-modal-tabs{padding:10px!important;gap:6px!important}
+ .seven-modal-tab{padding:8px 11px!important;font-size:11px!important}
+ .seven-modal-scroll{padding:7px 10px 13px!important}
+ #sevenServiceModal .seven-modal-options>.variants{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:7px!important}
+ #sevenServiceModal .seven-modal-options .variant{min-height:82px!important;padding:9px!important}
+ #sevenServiceModal .seven-modal-options .variant>label{font-size:10.5px!important}
+ #sevenServiceModal .seven-modal-options .variant b{font-size:12px!important}
+ #sevenServiceModal .seven-modal-options .variant.multi-qty-item .item-qty-value{flex-basis:29px!important;width:29px!important;min-width:29px!important}
+ #sevenServiceModal .seven-modal-options .variant.multi-qty-item .qty-minus,
+ #sevenServiceModal .seven-modal-options .variant.multi-qty-item .qty-plus{flex-basis:25px!important;width:25px!important;min-width:25px!important;height:25px!important}
+ .seven-modal-footer{padding:10px 12px!important}
+ .seven-modal-total strong{font-size:18px!important}
+ .seven-modal-continue{min-width:110px!important;padding:11px 13px!important}
+}
+
 </style>
 </head>
 <body>
@@ -106,6 +174,28 @@ body{margin:0;font-family:Arial,sans-serif;background:#eef4f9;color:#202124}.wra
 <div class="service service-card"><label><input type="checkbox" id="carpete"><span class="service-icon">🧹</span><span class="service-name">Carpete</span><span class="service-count">R$ 49/m²</span></label><div id="carpeteq" class="qty carpete-box"><div class="carpete-fields"><label for="qcarpete">Quantidade em m² (R$ 49,00/m²)</label><input id="qcarpete" type="number" min="1" max="100" step="0.5" value="1" inputmode="decimal"></div><div class="carpete-info"><strong>⚠️ Informação importante</strong><span>O carpete será higienizado no local, com processo de higienização a seco. O tempo de secagem pode ser de até 8 horas.</span></div></div>
 </div>
 </div>
+
+<div id="sevenServiceModal" class="seven-service-modal" aria-hidden="true">
+ <div class="seven-service-modal-panel" role="dialog" aria-modal="true" aria-labelledby="sevenModalTitle">
+  <header class="seven-modal-header">
+   <button type="button" id="sevenModalClose" class="seven-modal-close" aria-label="Fechar">×</button>
+   <div class="seven-modal-heading"><strong id="sevenModalTitle">Monte seu pedido</strong><small>Toque para adicionar; o preço soma na hora</small></div>
+   <div class="seven-modal-progress"><span></span></div>
+  </header>
+  <nav id="sevenModalTabs" class="seven-modal-tabs" aria-label="Categorias de serviços"></nav>
+  <div class="seven-modal-scroll">
+   <div class="seven-modal-promo">✨ Escolha os serviços e quantidades que deseja</div>
+   <h3 id="sevenModalCategoryTitle">Qual opção você deseja?</h3>
+   <p class="seven-modal-help">Selecione os itens. Você pode combinar diferentes categorias.</p>
+   <div id="sevenModalOptions" class="seven-modal-options"></div>
+  </div>
+  <footer class="seven-modal-footer">
+   <div class="seven-modal-total"><small>TOTAL</small><strong id="sevenModalTotal">R$ 0,00</strong></div>
+   <button type="button" id="sevenModalContinue" class="seven-modal-continue">Continuar&nbsp; →</button>
+  </footer>
+ </div>
+</div>
+
 <div class="total"><strong>Total</strong><strong id="total">R$ 0,00</strong></div>
 <div class="field"><label>Nome completo *</label><input id="nome" placeholder="Seu nome"></div><div class="field"><label>WhatsApp *</label><input id="tel" placeholder="(48) 99999-9999"></div><div class="field"><label>Observação</label><textarea id="obs" rows="3" placeholder="Detalhes do atendimento"></textarea></div>
 <button class="primary" id="next1">Continuar →</button></section>
@@ -126,12 +216,12 @@ function error(msg){$('err').textContent=msg;$('err').classList.add('active')}fu
 function show(n){clearError();document.querySelectorAll('.step').forEach(x=>x.classList.remove('active'));$('ok')?.classList.remove('active');$('s'+n).classList.add('active');requestAnimationFrame(()=>window.scrollTo({top:0,left:0,behavior:'auto'}))}
 function ensureQtyId(x){const el=x.closest('.multi-qty-item').querySelector('.item-qty-value');if(!el.id)el.id='qty_'+x.name+'_'+[...document.querySelectorAll('input[name='+x.name+']')].indexOf(x);return el.id}
 function resetMultiQty(group){document.querySelectorAll('input[name='+group+']').forEach(x=>{x.checked=false;const q=x.closest('.multi-qty-item').querySelector('.item-qty-value');q.value=0})}
-function syncCategoryForOption(check){const id=check.name==='sv'?'sofa':check.name==='cv'?'col':null;if(!id)return;const category=$(id);if(check.checked&&!category.checked){category.checked=true;category.dispatchEvent(new Event('change',{bubbles:true}))}}
+function syncCategoryForOption(check){const id=check.name==='sv'?'sofa':check.name==='cv'?'col':null;if(!id)return;const category=$(id),anySelected=[...document.querySelectorAll('input[name='+check.name+']')].some(x=>x.checked);if(anySelected&&!category.checked){category.checked=true;category.dispatchEvent(new Event('change',{bubbles:true}))}else if(!anySelected&&category.checked){category.checked=false;category.dispatchEvent(new Event('change',{bubbles:true}))}}
 function updateMultiQty(btn,delta){const row=btn.closest('.multi-qty-item');if(!row)return;const check=row.querySelector('input[type=checkbox]'),field=row.querySelector('.item-qty-value');if(!check||!field)return;const n=Math.max(0,Math.min(20,(parseInt(field.value,10)||0)+delta));field.value=n;check.checked=n>0;if(check.checked)syncCategoryForOption(check);calc()}
 function qty(id,min,max){const el=$(id);let v=parseInt(el.value,10);if(!Number.isFinite(v))v=min;v=Math.max(min,Math.min(max,v));el.value=v;return v}
 function items(){const a=[];if($('sofa').checked){const xs=[...document.querySelectorAll('input[name=sv]:checked')];if(!xs.length)return null;xs.forEach(x=>{const q=qty(ensureQtyId(x),1,20);a.push({name:x.dataset.name,price:+x.value*q,dur:+x.dataset.dur*q,quantity:q,unit_price:+x.value})});if($('almExtra').checked){const q=qty('qAlm',1,30);a.push({name:'Almofadas soltas extras',price:9.9*q,dur:0,quantity:q,unit_price:9.9})}}if($('col').checked){const xs=[...document.querySelectorAll('input[name=cv]:checked')];if(!xs.length)return null;xs.forEach(x=>{const q=qty(ensureQtyId(x),1,20);a.push({name:x.dataset.name,price:+x.value*q,dur:+x.dataset.dur*q,quantity:q,unit_price:+x.value})})}if($('pol').checked){const x=document.querySelector('input[name=polv]:checked');if(!x)return null;const q=qty('qpol',1,20);a.push({name:x.dataset.name,price:+x.value*q,dur:+x.dataset.dur*q,quantity:q,unit_price:+x.value})}if($('cad').checked){const x=document.querySelector('input[name=cadv]:checked');if(!x)return null;a.push({name:x.dataset.name,price:+x.value,dur:+x.dataset.dur,quantity:1,unit_price:+x.value})}if($('carro').checked){const x=document.querySelector('input[name=carv]:checked');if(!x)return null;a.push({name:x.dataset.name,price:+x.value,dur:+x.dataset.dur,quantity:1,unit_price:+x.value})}if($('carpete').checked){const q=Math.max(1,Math.min(100,parseFloat($('qcarpete').value)||1));$('qcarpete').value=q;a.push({name:'Carpete '+q.toLocaleString('pt-BR')+' m²',price:49*q,dur:Math.max(30,Math.ceil(q*30)),quantity:q,unit_price:49})}if($('cab').checked){const x=document.querySelector('input[name=cabv]:checked');if(!x)return null;a.push({name:x.dataset.name,price:+x.value,dur:+x.dataset.dur,quantity:1,unit_price:+x.value})}if($('imp').checked){const x=document.querySelector('input[name=impv]:checked');if(!x)return null;a.push({name:x.dataset.name,price:+x.value,dur:+x.dataset.dur,quantity:1,unit_price:+x.value})}return a}
 function info(){const a=items()||[];return{items:a,total:a.reduce((s,x)=>s+x.price,0),dur:a.reduce((s,x)=>s+x.dur,0)}}
-function calc(){const i=info(),v=i.total?'R$ '+i.total.toLocaleString('pt-BR',{minimumFractionDigits:2}):'R$ 0,00';$('total').textContent=v}
+function calc(){const i=info(),v=i.total?'R$ '+i.total.toLocaleString('pt-BR',{minimumFractionDigits:2}):'R$ 0,00';$('total').textContent=v;if($('sevenModalTotal'))$('sevenModalTotal').textContent=v}
 
 function setupShowMoreOptions(){
  document.querySelectorAll('.service-mobile-grid .variants').forEach(container=>{
@@ -156,6 +246,63 @@ setupShowMoreOptions();
 $('polq').style.display='none';$('cadv').style.display='none';$('qAlm').style.display='none';$('almExtra').onchange=()=>{$('qAlm').style.display=$('almExtra').checked?'block':'none';calc()};$('qAlm').oninput=calc;document.querySelectorAll('.multi-qty-item').forEach(row=>{const check=row.querySelector('input[type=checkbox]'),field=row.querySelector('.item-qty-value');if(!check||!field)return;field.addEventListener('input',()=>{const n=Math.max(0,Math.min(20,parseInt(field.value,10)||0));field.value=n;check.checked=n>0;if(check.checked)syncCategoryForOption(check);calc()});check.addEventListener('change',()=>{if(!check.checked)field.value=0;else if((parseInt(field.value,10)||0)<1)field.value=1;if(check.checked)syncCategoryForOption(check);calc()})});
 document.addEventListener('click',e=>{const target=e.target instanceof Element?e.target:null;const btn=target?.closest('.multi-qty-item .qty-plus, .multi-qty-item .qty-minus');if(!btn)return;e.preventDefault();updateMultiQty(btn,btn.classList.contains('qty-plus')?1:-1)});$('carrov').style.display='none';$('carpeteq').style.display='none';$('cabv').style.display='none';$('impv').style.display='none';
 $('carro').onchange=()=>{$('carrov').style.display=$('carro').checked?'block':'none';if(!$('carro').checked)document.querySelectorAll('input[name=carv]').forEach(x=>x.checked=false);calc()};$('carpete').onchange=()=>{$('carpeteq').style.display=$('carpete').checked?'flex':'none';calc()};$('cab').onchange=()=>{$('cabv').style.display=$('cab').checked?'block':'none';if(!$('cab').checked)document.querySelectorAll('input[name=cabv]').forEach(x=>x.checked=false);calc()};$('qcarpete').oninput=calc;$('imp').onchange=()=>{$('impv').style.display=$('imp').checked?'block':'none';if(!$('imp').checked)document.querySelectorAll('input[name=impv]').forEach(x=>x.checked=false);calc()};$('sofa').onchange=()=>{ $('svs').style.display=$('sofa').checked?'block':'none';if(!$('sofa').checked)resetMultiQty('sv');calc()};$('col').onchange=()=>{ $('cvs').style.display=$('col').checked?'block':'none';if(!$('col').checked)resetMultiQty('cv');calc()};$('pol').onchange=()=>{$('polq').style.display=$('pol').checked?'block':'none';if(!$('pol').checked)document.querySelectorAll('input[name=polv]').forEach(x=>x.checked=false);calc()};$('cad').onchange=()=>{$('cadv').style.display=$('cad').checked?'block':'none';if(!$('cad').checked)document.querySelectorAll('input[name=cadv]').forEach(x=>x.checked=false);calc()};$('qpol').oninput=calc;document.querySelectorAll('input[name=polv]').forEach(x=>x.onchange=calc);document.querySelectorAll('input[type=radio]').forEach(x=>x.onchange=calc);
+
+/* ===== Integração do pop-up com os cartões e seletores originais ===== */
+const sevenModalCategories=[
+ {id:'sofa',container:'svs',icon:'🛋️',name:'Sofás',count:'13 opções'},
+ {id:'col',container:'cvs',icon:'🛏️',name:'Colchões',count:'7 opções'},
+ {id:'pol',container:'polq',icon:'🪑',name:'Poltronas',count:'2 opções'},
+ {id:'cad',container:'cadv',icon:'🪑',name:'Cadeiras',count:'4 opções'},
+ {id:'carro',container:'carrov',icon:'🚗',name:'Carro',count:'4 opções'},
+ {id:'cab',container:'cabv',icon:'🛏️',name:'Cabeceira',count:'4 opções'},
+ {id:'imp',container:'impv',icon:'🛡️',name:'Impermeab.',count:'4 opções'},
+ {id:'carpete',container:'carpeteq',icon:'🧹',name:'Carpete',count:'R$ 49/m²'}
+];
+const sevenModal=$('sevenServiceModal'),sevenModalTabs=$('sevenModalTabs'),sevenModalOptions=$('sevenModalOptions');
+let sevenModalActive=null;
+const sevenModalHome={};
+sevenModalCategories.forEach(item=>{
+ const node=$(item.container);
+ if(node)sevenModalHome[item.container]=node.parentElement;
+ const card=$(item.id)?.closest('.service-card');
+ if(card){const label=card.querySelector(':scope>label');label?.addEventListener('click',e=>{e.preventDefault();openSevenModal(item.id)})}
+ const tab=document.createElement('button');tab.type='button';tab.className='seven-modal-tab';tab.dataset.category=item.id;tab.textContent=item.icon+' '+item.name;
+ tab.addEventListener('click',()=>openSevenModal(item.id));sevenModalTabs.appendChild(tab);
+});
+function moveSevenModalContainer(item){
+ const node=$(item.container);if(!node)return;
+ const home=sevenModalHome[item.container];if(home&&node.parentElement!==home)home.appendChild(node);
+}
+function openSevenModal(categoryId){
+ const item=sevenModalCategories.find(x=>x.id===categoryId);if(!item)return;
+ if(sevenModalActive&&sevenModalActive!==categoryId){const previous=sevenModalCategories.find(x=>x.id===sevenModalActive);if(previous)moveSevenModalContainer(previous)}
+ sevenModalActive=categoryId;
+ sevenModalCategories.forEach(x=>sevenModalTabs.querySelector('[data-category="'+x.id+'"]')?.classList.toggle('active',x.id===categoryId));
+ const label=$(categoryId)?.closest('.service-card')?.querySelector('.service-name')?.textContent||item.name;
+ $('sevenModalCategoryTitle').textContent=categoryId==='sofa'?'Qual o tamanho do seu sofá?':categoryId==='col'?'Qual o tamanho do seu colchão?':'Escolha '+label.toLowerCase();
+ $('sevenModalOptions').replaceChildren();
+ const node=$(item.container);if(node){node.style.display='';sevenModalOptions.appendChild(node)}
+ sevenModal.classList.add('active');sevenModal.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';
+}
+function closeSevenModal(){
+ if(!sevenModal.classList.contains('active'))return;
+ const item=sevenModalCategories.find(x=>x.id===sevenModalActive);if(item)moveSevenModalContainer(item);
+ sevenModalActive=null;sevenModal.classList.remove('active');sevenModal.setAttribute('aria-hidden','true');document.body.style.overflow='';
+}
+$('sevenModalClose').addEventListener('click',closeSevenModal);
+sevenModal.addEventListener('click',e=>{if(e.target===sevenModal)closeSevenModal()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeSevenModal()});
+$('sevenModalContinue').addEventListener('click',()=>{closeSevenModal();$('next1').click()});
+sevenModalOptions.addEventListener('change',e=>{
+ const input=e.target;if(!(input instanceof HTMLInputElement))return;
+ const radioMap={polv:'pol',cadv:'cad',carv:'carro',cabv:'cab',impv:'imp'};
+ const categoryId=radioMap[input.name];
+ if(categoryId&&input.checked){const cat=$(categoryId);if(cat&&!cat.checked){cat.checked=true;cat.dispatchEvent(new Event('change',{bubbles:true}))}}
+ if(input.id==='qcarpete'){const cat=$('carpete');if(cat&&!cat.checked){cat.checked=true;cat.dispatchEvent(new Event('change',{bubbles:true}))}}
+ calc();
+});
+sevenModalOptions.addEventListener('input',e=>{if(e.target?.id==='qcarpete'){const cat=$('carpete');if(cat&&!cat.checked){cat.checked=true;cat.dispatchEvent(new Event('change',{bubbles:true}))}}calc()});
+
 $('next1').onclick=()=>{clearError();const i=info();if(!i.items.length){error('Escolha pelo menos um serviço.');return}if(($('sofa').checked&&!document.querySelector('input[name=sv]:checked'))||($('col').checked&&!document.querySelector('input[name=cv]:checked'))||($('pol').checked&&!document.querySelector('input[name=polv]:checked'))||($('cad').checked&&!document.querySelector('input[name=cadv]:checked'))||($('carro').checked&&!document.querySelector('input[name=carv]:checked'))||($('cab').checked&&!document.querySelector('input[name=cabv]:checked'))||($('imp').checked&&!document.querySelector('input[name=impv]:checked'))){error('Selecione a opção do serviço escolhido.');return}if(i.total<129){error('O valor mínimo para realizar um agendamento é R$ 129,00. Adicione outro serviço para continuar.');return}if(!$('nome').value.trim()||$('tel').value.replace(/\D/g,'').length<10){error('Preencha nome e WhatsApp.');return}show(2)};
 $('back2').onclick=()=>show(1);$('back3').onclick=()=>show(2);$('back4').onclick=()=>show(3);$('new').onclick=()=>location.reload();
 $('cep').addEventListener('input',e=>{let v=e.target.value.replace(/\D/g,'').slice(0,8);e.target.value=v.length>5?v.slice(0,5)+'-'+v.slice(5):v});
