@@ -108,6 +108,15 @@ body{margin:0;font-family:Arial,sans-serif;background:#eef4f9;color:#202124}.wra
  .seven-modal-continue{min-width:110px!important;padding:11px 13px!important}
 }
 
+
+/* Etapa de dados pessoais dentro do modal de serviços */
+.seven-contact-back{display:block!important;width:100%!important;margin:0 0 12px!important;padding:9px 12px!important;border:1px solid #dbe3ee!important;border-radius:9px!important;background:#fff!important;color:#174b80!important;text-align:left!important;font-size:12px!important;font-weight:800!important}
+#sevenServiceModal #sevenModalOptions>.field{display:block!important;width:100%!important;margin:0 0 13px!important}
+#sevenServiceModal #sevenModalOptions>.field label{display:block!important;margin-bottom:6px!important;color:#174b80!important;font-size:12px!important;font-weight:800!important}
+#sevenServiceModal #sevenModalOptions>.field input,
+#sevenServiceModal #sevenModalOptions>.field textarea{display:block!important;width:100%!important;max-width:100%!important;box-sizing:border-box!important;padding:12px!important;border:1px solid #d2d8e1!important;border-radius:9px!important;background:#fff!important;color:#1d2939!important;font-size:14px!important}
+#sevenServiceModal #sevenModalOptions>.field textarea{min-height:80px!important;resize:vertical!important}
+
 </style>
 </head>
 <body>
@@ -184,9 +193,9 @@ body{margin:0;font-family:Arial,sans-serif;background:#eef4f9;color:#202124}.wra
   </header>
   <nav id="sevenModalTabs" class="seven-modal-tabs" aria-label="Categorias de serviços"></nav>
   <div class="seven-modal-scroll">
-   <div class="seven-modal-promo">✨ Escolha os serviços e quantidades que deseja</div>
+   <div class="seven-modal-promo" id="sevenModalPromo">✨ Escolha os serviços e quantidades que deseja</div>
    <h3 id="sevenModalCategoryTitle">Qual opção você deseja?</h3>
-   <p class="seven-modal-help">Selecione os itens. Você pode combinar diferentes categorias.</p>
+   <p class="seven-modal-help" id="sevenModalHelp">Selecione os itens. Você pode combinar diferentes categorias.</p>
    <div id="sevenModalOptions" class="seven-modal-options"></div>
   </div>
   <footer class="seven-modal-footer">
@@ -292,7 +301,59 @@ function closeSevenModal(){
 $('sevenModalClose').addEventListener('click',closeSevenModal);
 sevenModal.addEventListener('click',e=>{if(e.target===sevenModal)closeSevenModal()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeSevenModal()});
-$('sevenModalContinue').addEventListener('click',()=>{closeSevenModal();$('next1').click()});
+
+let sevenModalView='services';
+const sevenContactFields=['nome','tel','obs'].map(id=>$(id).closest('.field'));
+const sevenContactAnchor=$('next1');
+const sevenContactParent=sevenContactAnchor.parentElement;
+function restoreSevenContactFields(){
+ sevenContactFields.forEach(field=>{if(field&&field.parentElement!==sevenContactParent)sevenContactParent.insertBefore(field,sevenContactAnchor)});
+ sevenModalView='services';
+}
+function showSevenContactStep(){
+ const i=info();
+ const invalidSelection=(!i.items.length)||
+ (($('sofa').checked&&!document.querySelector('input[name=sv]:checked'))||
+ ($('col').checked&&!document.querySelector('input[name=cv]:checked'))||
+ ($('pol').checked&&!document.querySelector('input[name=polv]:checked'))||
+ ($('cad').checked&&!document.querySelector('input[name=cadv]:checked'))||
+ ($('carro').checked&&!document.querySelector('input[name=carv]:checked'))||
+ ($('cab').checked&&!document.querySelector('input[name=cabv]:checked'))||
+ ($('imp').checked&&!document.querySelector('input[name=impv]:checked')));
+ if(invalidSelection){$('sevenModalHelp').textContent='Selecione uma opção em cada serviço marcado antes de continuar.';return}
+ if(i.total<129){$('sevenModalHelp').textContent='O valor mínimo para agendar é R$ 129,00. Adicione outro serviço.';return}
+ const active=sevenModalCategories.find(x=>x.id===sevenModalActive);if(active)moveSevenModalContainer(active);
+ sevenModalView='contact';
+ sevenModalTabs.style.display='none';
+ $('sevenModalPromo').style.display='none';
+ $('sevenModalCategoryTitle').textContent='Seus dados para o atendimento';
+ $('sevenModalHelp').textContent='Preencha seus dados para seguir para o agendamento.';
+ sevenModalOptions.replaceChildren();
+ const back=document.createElement('button');back.type='button';back.className='seven-contact-back';back.textContent='← Voltar aos serviços';
+ back.addEventListener('click',()=>showSevenServicesStep());
+ sevenModalOptions.appendChild(back);
+ sevenContactFields.forEach(field=>sevenModalOptions.appendChild(field));
+ $('sevenModalTitle').textContent='Seus dados';
+ $('sevenModalContinue').textContent='Continuar →';
+ sevenModalOptions.scrollTop=0;
+}
+function showSevenServicesStep(){
+ if(sevenModalView==='contact')restoreSevenContactFields();
+ sevenModalView='services';
+ sevenModalTabs.style.display='flex';
+ $('sevenModalPromo').style.display='';
+ $('sevenModalTitle').textContent='Monte seu pedido';
+ $('sevenModalContinue').textContent='Continuar →';
+ const item=sevenModalCategories.find(x=>x.id===sevenModalActive);if(item)openSevenModal(item.id);
+}
+$('sevenModalContinue').addEventListener('click',()=>{
+ if(sevenModalView==='services'){showSevenContactStep();return}
+ if(!$('nome').value.trim()||$('tel').value.replace(/\\D/g,'').length<10){
+  $('sevenModalHelp').textContent='Preencha seu nome e um WhatsApp válido para continuar.';return
+ }
+ restoreSevenContactFields();closeSevenModal();$('next1').click();
+});
+
 sevenModalOptions.addEventListener('change',e=>{
  const input=e.target;if(!(input instanceof HTMLInputElement))return;
  const radioMap={polv:'pol',cadv:'cad',carv:'carro',cabv:'cab',impv:'imp'};
