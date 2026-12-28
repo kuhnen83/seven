@@ -40,6 +40,47 @@ body{margin:0;font-family:Arial,sans-serif;background:#eef4f9;color:#202124}.wra
 @media(max-width:700px){
   .content>.step.active,.content>#ok.active{min-height:calc(100svh - 110px)}
 }
+
+/* ===== Modal Seven: cabeçalho, progresso, pílulas e cartões ===== */
+.service-modal-head{display:grid;grid-template-columns:42px 1fr;grid-template-rows:auto auto auto;column-gap:12px;align-items:center;padding:17px 20px 13px;background:#fff}
+.service-modal-close{position:static;grid-column:1;grid-row:1/3;width:40px;height:40px;border-radius:10px;background:#eef3f8;color:#183653;font-size:23px}
+.service-modal-head h2{grid-column:2;grid-row:1;margin:0;color:#102b4b;font-size:20px;font-weight:850}
+.service-modal-head p{grid-column:2;grid-row:2;margin:3px 0 0;color:#7a8795;font-size:12px}
+.service-progress{grid-column:1/3;grid-row:3;display:flex;gap:5px;margin-top:14px;height:4px}
+.service-progress span{display:block;flex:1;border-radius:8px;background:#e3e9f0}
+.service-progress span:first-child{background:#2476e8}
+.service-modal-body{padding:14px 18px 18px}
+.service-tabs{display:flex;gap:7px;overflow-x:auto;padding:0 0 14px;scrollbar-width:none}
+.service-tabs::-webkit-scrollbar{display:none}
+.service-tabs button{flex:0 0 auto;display:flex;align-items:center;gap:6px;padding:9px 12px;border:1px solid #dce3eb;border-radius:999px;background:#fff;color:#66788c;font-size:12px;white-space:nowrap}
+.service-tabs button.active{background:#102b4b;border-color:#102b4b;color:#fff}
+.service-tabs button span{font-size:14px}
+.service-launcher{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:0}
+.service-launcher .service-category-card{min-width:0;min-height:112px;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:6px;padding:12px 10px;border:1px solid #e1e7ee;border-radius:13px;background:#fff;color:#102b4b;text-align:left;box-shadow:0 3px 12px #0b17300b;transition:border-color .15s,background .15s,transform .15s}
+.service-launcher .service-category-card:active{transform:scale(.98);background:#edf4ff}
+.service-category-icon{width:38px;height:38px;display:flex;align-items:center;justify-content:center;border-radius:10px;background:#edf4ff;color:#1766c5;font-size:21px}
+.service-category-card strong{font-size:13px;line-height:1.1;color:#102b4b}
+.service-category-card small{font-size:11px;color:#7b8795}
+.service-launcher .service-category-card.selected{border:1.5px solid #d4a72c}
+.service-back{display:none;margin:0 0 12px;background:#edf3f9;color:#174d7b;padding:9px 13px}
+.service-modal-body .service-mobile-grid{display:none;grid-template-columns:1fr!important;width:100%!important;margin:0!important}
+.service-modal-body .service-mobile-grid .service-card{display:none!important;grid-column:1!important}
+.service-modal-body .service-mobile-grid .service-card.active-category{display:block!important;border-color:#d4a72c!important}
+.service-modal-body .service-mobile-grid .service-card.active-category>label{min-height:70px!important}
+.service-modal-body .service-mobile-grid .service-card.active-category .variants{display:block!important}
+@media(max-width:700px){
+ .service-modal{padding:0;align-items:flex-end}
+ .service-modal-panel{width:100%;max-height:95svh;border-radius:20px 20px 0 0}
+ .service-modal-head{padding:15px 15px 11px}
+ .service-modal-body{padding:12px 12px 16px}
+ .service-tabs{gap:6px;padding-bottom:12px}
+ .service-tabs button{padding:8px 10px;font-size:11px}
+ .service-launcher{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .service-launcher .service-category-card{min-height:100px;padding:10px}
+ .service-modal-footer{padding:11px 13px}
+}
+@media(min-width:701px){.service-modal-panel{max-width:900px}.service-modal-body{min-height:280px}}
+
 </style>
 </head>
 <body>
@@ -131,34 +172,48 @@ const db=getFirestore(initializeApp(firebaseConfig));const $=id=>document.getEle
 const serviceModal=$('serviceModal'),serviceGrid=document.querySelector('.service-mobile-grid'),serviceModalBody=$('serviceModalBody'),serviceLauncher=$('serviceLauncher');
 serviceModalBody.insertBefore(serviceLauncher,serviceGrid);
 serviceModalBody.appendChild(serviceGrid);
-const serviceBack=document.createElement('button');serviceBack.type='button';serviceBack.className='service-back';serviceBack.textContent='← Voltar às categorias';serviceBack.addEventListener('click',showServiceCategories);serviceModalBody.insertBefore(serviceBack,serviceGrid);
+const serviceTabs=document.createElement('nav');serviceTabs.className='service-tabs';serviceTabs.setAttribute('aria-label','Categorias principais');
+const serviceBack=document.createElement('button');serviceBack.type='button';serviceBack.className='service-back';serviceBack.textContent='← Voltar às categorias';serviceBack.addEventListener('click',showServiceCategories);
+serviceModalBody.insertBefore(serviceTabs,serviceLauncher);
+serviceModalBody.insertBefore(serviceBack,serviceGrid);
+const categoryMeta={
+ sofa:{label:'Sofás',count:'13 opções',icon:'🛋️'},
+ col:{label:'Colchões',count:'7 opções',icon:'🛏️'},
+ cad:{label:'Cadeiras',count:'4 opções',icon:'🪑'},
+ carro:{label:'Carro',count:'3 opções',icon:'🚗'},
+ pol:{label:'Poltrona',count:'2 opções',icon:'🪑'},
+ carpete:{label:'Carpete',count:'1 opção',icon:'🧹'},
+ cab:{label:'Cabeceira',count:'4 opções',icon:'🛏️'},
+ imp:{label:'Impermeabilização',count:'4 opções',icon:'🛡️'}
+};
+let selectedServiceCategory='';
 function showServiceCategories(){
  serviceLauncher.style.display='grid';serviceBack.style.display='none';serviceGrid.style.display='none';
  serviceGrid.querySelectorAll('.service-card').forEach(c=>c.classList.remove('active-category'));
- $('serviceModalTitle').textContent='Escolha uma categoria';
+ serviceTabs.querySelectorAll('button').forEach(b=>b.classList.remove('active'));
+ selectedServiceCategory='';
+ $('serviceModalTitle').textContent='Monte seu pedido';
 }
 function showServiceCategory(target){
  const card=document.getElementById(target)?.closest('.service-card');
  if(!card)return;
+ selectedServiceCategory=target;
  serviceLauncher.style.display='none';serviceBack.style.display='inline-flex';serviceGrid.style.display='grid';
  serviceGrid.querySelectorAll('.service-card').forEach(c=>c.classList.toggle('active-category',c===card));
- $('serviceModalTitle').textContent=card.querySelector('.service-name')?.textContent||'Escolha seu serviço';
+ serviceTabs.querySelectorAll('button').forEach(b=>b.classList.toggle('active',b.dataset.target===target));
+ $('serviceModalTitle').textContent='Monte seu pedido';
  const check=document.getElementById(target);
  if(check&&!check.checked){check.checked=true;check.dispatchEvent(new Event('change',{bubbles:true}));}
  calc();
 }
-serviceGrid.querySelectorAll('.service-card').forEach(card=>{
- const check=card.querySelector('input[type="checkbox"]');
- if(!check)return;
- const label=card.querySelector('label');
- const target=check.id;
- const tile=document.createElement('button');tile.type='button';tile.dataset.target=target;
- const icon=label.querySelector('.service-icon')?.cloneNode(true);
- const name=label.querySelector('.service-name')?.cloneNode(true);
- const count=label.querySelector('.service-count')?.cloneNode(true);
- if(icon)tile.appendChild(icon);if(name)tile.appendChild(name);if(count)tile.appendChild(count);
- tile.addEventListener('click',()=>showServiceCategory(target));
- serviceLauncher.appendChild(tile);
+Object.entries(categoryMeta).forEach(([target,meta])=>{
+ const tile=document.createElement('button');tile.type='button';tile.className='service-category-card';tile.dataset.target=target;
+ tile.innerHTML='<span class="service-category-icon">'+meta.icon+'</span><strong>'+meta.label+'</strong><small>'+meta.count+'</small>';
+ tile.addEventListener('click',()=>showServiceCategory(target));serviceLauncher.appendChild(tile);
+});
+['sofa','col','cad','carro','pol'].forEach(target=>{
+ const meta=categoryMeta[target],tab=document.createElement('button');tab.type='button';tab.dataset.target=target;
+ tab.innerHTML='<span>'+meta.icon+'</span> '+meta.label;tab.addEventListener('click',()=>showServiceCategory(target));serviceTabs.appendChild(tab);
 });
 showServiceCategories();
 $('openServiceModal').addEventListener('click',()=>{serviceModal.classList.add('active');document.body.style.overflow='hidden';showServiceCategories();calc()});
