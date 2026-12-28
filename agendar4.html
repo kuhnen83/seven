@@ -78,20 +78,14 @@ body{margin:0;font-family:Arial,sans-serif;background:#eef4f9;color:#202124}.wra
 <div id="err" class="error"></div>
 <section id="s1" class="step active">
 <h1>Monte seu atendimento</h1><div class="service-intro"><p class="service-intro-main">Escolha o item abaixo, veja o preço e agende em 2 minutos.</p><div class="service-benefits"><span>🕒 Pague só no dia</span><span class="benefit-separator">•</span><span>✨ Seguro para pets e crianças</span></div></div>
+<button type="button" class="primary" id="openServiceModal" style="margin:12px 0;width:100%;background:#0b1f42">＋ Escolher serviços</button>
 <div class="service-launcher" id="serviceLauncher" aria-label="Categorias de serviços">
-<button type="button" data-target="sofa">🛋️ Sofás</button>
-<button type="button" data-target="col">🛏️ Colchões</button>
-<button type="button" data-target="cad">🪑 Cadeiras</button>
-<button type="button" data-target="carro">🚗 Carro</button>
-<button type="button" data-target="pol">🪑 Poltrona</button>
-<button type="button" data-target="carpete">🧹 Carpete</button>
-<button type="button" data-target="cab">🛏️ Cabeceira</button>
-<button type="button" data-target="imp">🛡️ Impermeabilização</button>
+<button type="button" data-target="sofa">🛋️ Sofás</button><button type="button" data-target="col">🛏️ Colchões</button><button type="button" data-target="cad">🪑 Cadeiras</button><button type="button" data-target="carro">🚗 Carro</button><button type="button" data-target="pol">🪑 Poltrona</button><button type="button" data-target="carpete">🧹 Carpete</button><button type="button" data-target="cab">🛏️ Cabeceira</button><button type="button" data-target="imp">🛡️ Impermeabilização</button>
 </div>
 <div class="service-modal" id="serviceModal" role="dialog" aria-modal="true" aria-labelledby="serviceModalTitle">
 <div class="service-modal-panel">
 <div class="service-modal-head"><button type="button" class="service-modal-close" id="serviceModalClose" aria-label="Fechar">×</button><h2 id="serviceModalTitle">Monte seu pedido</h2><p>Toque para adicionar; o preço soma na hora</p><div class="service-progress" aria-label="Etapa 1 de 5"><span></span><span></span><span></span><span></span><span></span></div></div>
-<div class="service-promo"><b>50% OFF</b><span>Promoção 7 anos já aplicada · deslocamento grátis</span></div>
+<div class="service-promo" id="servicePromo"><b>50% OFF</b><span>Promoção 7 anos já aplicada · deslocamento grátis</span></div>
 <div class="service-modal-body" id="serviceModalBody"></div>
 <div class="service-modal-footer"><div class="service-modal-total"><small>TOTAL</small><strong id="modalTotal">R$ 0,00</strong></div><button type="button" class="service-modal-continue" id="serviceModalContinue">Continuar</button></div>
 </div></div>
@@ -168,6 +162,10 @@ const firebaseConfig={apiKey:'AIzaSyAN8PKdOni3mJC-DvAFfjHI1ohBpi7eb28',authDomai
 const db=getFirestore(initializeApp(firebaseConfig));const $=id=>document.getElementById(id);let chosen=null;
 const serviceModal=$('serviceModal'),serviceGrid=document.querySelector('.service-mobile-grid'),serviceModalBody=$('serviceModalBody');
 serviceModalBody.appendChild(serviceGrid);
+const servicePanel=document.querySelector('.service-modal-panel');
+servicePanel.insertBefore($('serviceLauncher'),$('servicePromo'));
+$('serviceLauncher').style.display='grid';
+$('openServiceModal').addEventListener('click',()=>{serviceModal.classList.add('active');document.body.style.overflow='hidden';calc()});
 function openServiceModal(target){
  serviceModal.classList.add('active');document.body.style.overflow='hidden';
  const card=document.querySelector('#'+target)?.closest('.service-card');
