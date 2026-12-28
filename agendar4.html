@@ -40,6 +40,76 @@ body{margin:0;font-family:Arial,sans-serif;background:#eef4f9;color:#202124}.wra
 @media(max-width:700px){
   .content>.step.active,.content>#ok.active{min-height:calc(100svh - 110px)}
 }
+
+/* ===== Layout simples das opções: descrição, preço e quantidade ===== */
+#s1 .service-mobile-grid .variant.multi-qty-item{
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:stretch!important;
+  justify-content:flex-start!important;
+  flex-wrap:nowrap!important;
+  gap:8px!important;
+  padding:12px!important;
+}
+#s1 .service-mobile-grid .variant.multi-qty-item>label{
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:flex-start!important;
+  justify-content:flex-start!important;
+  gap:5px!important;
+  width:100%!important;
+  min-width:0!important;
+  margin:0!important;
+}
+#s1 .service-mobile-grid .variant.multi-qty-item>label>span{
+  display:block!important;
+  width:100%!important;
+  line-height:1.4!important;
+}
+#s1 .service-mobile-grid .variant.multi-qty-item>label>span:first-child{
+  color:#172b45!important;
+  font-weight:700!important;
+}
+#s1 .service-mobile-grid .variant.multi-qty-item>label>span:nth-child(2){
+  color:#46566b!important;
+  font-size:14px!important;
+}
+#s1 .service-mobile-grid .variant.multi-qty-item>label s{
+  color:#8994a3!important;
+}
+#s1 .service-mobile-grid .variant.multi-qty-item>label b{
+  color:#0f4c81!important;
+  font-size:16px!important;
+}
+#s1 .service-mobile-grid .variant.multi-qty-item .item-qty{
+  display:flex!important;
+  flex-direction:row!important;
+  align-items:center!important;
+  justify-content:flex-start!important;
+  gap:8px!important;
+  width:100%!important;
+  margin:0!important;
+  padding-top:8px!important;
+  border-top:1px solid #e7edf4!important;
+}
+#s1 .service-mobile-grid .variant.multi-qty-item .item-qty::before{
+  content:"Quantidade";
+  margin-right:auto!important;
+  color:#46566b!important;
+  font-size:13px!important;
+  font-weight:600!important;
+}
+#s1 .service-mobile-grid .variant.multi-qty-item .item-qty-value{
+  width:42px!important;
+  min-width:42px!important;
+  text-align:center!important;
+}
+#s1 .service-mobile-grid .variant.multi-qty-item .qty-minus,
+#s1 .service-mobile-grid .variant.multi-qty-item .qty-plus{
+  min-width:34px!important;
+  min-height:34px!important;
+}
+
 </style>
 </head>
 <body>
