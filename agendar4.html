@@ -40,6 +40,47 @@ body{margin:0;font-family:Arial,sans-serif;background:#eef4f9;color:#202124}.wra
 @media(max-width:700px){
   .content>.step.active,.content>#ok.active{min-height:calc(100svh - 110px)}
 }
+
+/* FIX DEFINITIVO: modal de categorias e seleção de serviços */
+#serviceModal{position:fixed!important;inset:0!important;z-index:99999!important;display:none;align-items:center!important;justify-content:center!important;padding:18px!important;background:rgba(7,20,39,.62)!important;box-sizing:border-box!important}
+#serviceModal.active{display:flex!important}
+#serviceModal .service-modal-panel{display:flex!important;flex-direction:column!important;width:min(900px,100%)!important;max-height:92vh!important;overflow:hidden!important;background:#fff!important;border-radius:18px!important;box-shadow:0 20px 70px #0005!important}
+#serviceModal .service-modal-head{display:grid!important;grid-template-columns:42px 1fr!important;grid-template-rows:auto auto auto!important;gap:0 12px!important;padding:17px 20px 13px!important;background:#fff!important;border-bottom:1px solid #e8edf2!important}
+#serviceModal .service-modal-close{position:static!important;grid-column:1!important;grid-row:1/3!important;width:40px!important;height:40px!important;padding:0!important;border-radius:10px!important;background:#edf1f5!important;color:#183653!important;font-size:25px!important}
+#serviceModal .service-modal-head h2{grid-column:2!important;grid-row:1!important;margin:0!important;color:#102b4b!important;font-size:20px!important}
+#serviceModal .service-modal-head p{grid-column:2!important;grid-row:2!important;margin:3px 0 0!important;color:#7b8795!important;font-size:12px!important;font-weight:400!important}
+#serviceModal .service-progress{grid-column:1/3!important;grid-row:3!important;display:flex!important;gap:5px!important;height:4px!important;margin-top:14px!important}
+#serviceModal .service-progress span{flex:1!important;height:4px!important;border-radius:9px!important;background:#e2e9f1!important}
+#serviceModal .service-progress span:first-child{background:#2378e8!important}
+#serviceModal .service-modal-body{display:block!important;overflow-y:auto!important;padding:16px 18px!important;background:#f8fafc!important;min-height:200px!important}
+#serviceModal .service-launcher{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:10px!important;width:100%!important;margin:0!important}
+#serviceModal .service-category-card{display:flex!important;flex-direction:column!important;align-items:flex-start!important;gap:7px!important;min-width:0!important;min-height:112px!important;padding:12px!important;border:1px solid #dce5ee!important;border-radius:13px!important;background:#fff!important;color:#102b4b!important;text-align:left!important;box-shadow:0 3px 12px #102b4b0d!important}
+#serviceModal .service-category-icon{display:flex!important;align-items:center!important;justify-content:center!important;width:38px!important;height:38px!important;border-radius:10px!important;background:#edf4ff!important;font-size:21px!important}
+#serviceModal .service-category-card strong{font-size:13px!important;line-height:1.15!important;color:#102b4b!important}
+#serviceModal .service-category-card small{margin-top:auto!important;font-size:11px!important;color:#77869a!important}
+#serviceModal .service-back{display:none;margin:0 0 12px!important;padding:9px 13px!important;background:#edf3f9!important;color:#174d7b!important}
+#serviceModal .service-mobile-grid{display:none!important;grid-template-columns:1fr!important;width:100%!important;margin:0!important}
+#serviceModal .service-mobile-grid .service-card{display:none!important;grid-column:1!important;margin:0!important;background:#fff!important;border:1px solid #dce6f1!important;border-radius:14px!important;overflow:visible!important}
+#serviceModal .service-mobile-grid .service-card.active-category{display:block!important}
+#serviceModal .service-mobile-grid .service-card.active-category>label{display:flex!important;flex-direction:row!important;align-items:center!important;gap:10px!important;min-height:62px!important;padding:12px!important}
+#serviceModal .service-mobile-grid .service-card.active-category .variants{display:block!important;margin:0!important;padding:0 12px 12px!important}
+#serviceModal .service-mobile-grid .service-card.active-category .qty{display:flex!important;margin:0!important}
+#serviceModal .service-mobile-grid .service-card.active-category .variant{display:flex!important}
+#serviceModal .service-mobile-grid .service-card.active-category .carpete-box{display:flex!important}
+#serviceModal .service-modal-footer{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:12px!important;padding:12px 18px!important;border-top:1px solid #e8edf2!important;background:#fff!important}
+#serviceModal .service-modal-total{display:flex!important;flex-direction:column!important;gap:3px!important}
+#serviceModal .service-modal-total small{font-size:10px!important;color:#77869a!important;font-weight:800!important}
+#serviceModal .service-modal-total strong{font-size:21px!important;color:#102b4b!important}
+#serviceModal .service-modal-continue{min-width:140px!important;background:#dce3eb!important;color:#536477!important}
+@media(max-width:700px){
+ #serviceModal{align-items:flex-end!important;padding:0!important}
+ #serviceModal .service-modal-panel{width:100%!important;max-height:94svh!important;border-radius:18px 18px 0 0!important}
+ #serviceModal .service-modal-body{padding:12px!important}
+ #serviceModal .service-launcher{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}
+ #serviceModal .service-category-card{min-height:100px!important;padding:10px!important}
+ #serviceModal .service-modal-footer{padding:10px 12px!important}
+}
+
 </style>
 </head>
 <body>
@@ -131,14 +172,10 @@ const db=getFirestore(initializeApp(firebaseConfig));const $=id=>document.getEle
 const serviceModal=$('serviceModal'),serviceGrid=document.querySelector('.service-mobile-grid'),serviceModalBody=$('serviceModalBody'),serviceLauncher=$('serviceLauncher');
 serviceModalBody.insertBefore(serviceLauncher,serviceGrid);
 serviceModalBody.appendChild(serviceGrid);
-const serviceTabs=document.createElement('nav');serviceTabs.className='service-tabs';serviceTabs.setAttribute('aria-label','Categorias principais');
-const serviceBack=document.createElement('button');serviceBack.type='button';serviceBack.className='service-back';serviceBack.textContent='← Voltar às categorias';serviceBack.addEventListener('click',showServiceCategories);
-serviceModalBody.insertBefore(serviceTabs,serviceLauncher);
-serviceModalBody.insertBefore(serviceBack,serviceGrid);
+const serviceBack=document.createElement('button');serviceBack.type='button';serviceBack.className='service-back';serviceBack.textContent='← Voltar às categorias';serviceBack.addEventListener('click',showServiceCategories);serviceModalBody.insertBefore(serviceBack,serviceGrid);
 const categoryMeta={
  sofa:{label:'Sofás',count:'13 opções',icon:'🛋️'},
  col:{label:'Colchões',count:'7 opções',icon:'🛏️'},
- cad:{label:'Cadeiras',count:'4 opções',icon:'🪑'},
  pol:{label:'Poltronas',count:'2 opções',icon:'🪑'},
  cad:{label:'Cadeiras e itens de bebê',count:'4 opções',icon:'🪑'},
  carro:{label:'Carro',count:'4 opções',icon:'🚗'},
@@ -146,34 +183,34 @@ const categoryMeta={
  imp:{label:'Impermeabilização',count:'4 opções',icon:'🛡️'},
  carpete:{label:'Carpete',count:'R$ 49/m²',icon:'🧹'}
 };
-let selectedServiceCategory='';
 function showServiceCategories(){
  serviceLauncher.style.display='grid';serviceBack.style.display='none';serviceGrid.style.display='none';
  serviceGrid.querySelectorAll('.service-card').forEach(c=>c.classList.remove('active-category'));
- serviceTabs.querySelectorAll('button').forEach(b=>b.classList.remove('active'));
- selectedServiceCategory='';
  $('serviceModalTitle').textContent='Monte seu pedido';
 }
 function showServiceCategory(target){
- const card=document.getElementById(target)?.closest('.service-card');
+ const check=$(target),card=check?.closest('.service-card');
  if(!card)return;
- selectedServiceCategory=target;
  serviceLauncher.style.display='none';serviceBack.style.display='inline-flex';serviceGrid.style.display='grid';
  serviceGrid.querySelectorAll('.service-card').forEach(c=>c.classList.toggle('active-category',c===card));
- serviceTabs.querySelectorAll('button').forEach(b=>b.classList.toggle('active',b.dataset.target===target));
- $('serviceModalTitle').textContent='Monte seu pedido';
- const check=document.getElementById(target);
+ $('serviceModalTitle').textContent=categoryMeta[target]?.label||'Monte seu pedido';
  if(check&&!check.checked){check.checked=true;check.dispatchEvent(new Event('change',{bubbles:true}));}
+ if(target==='sofa')$('svs').style.display='block';
+ if(target==='col')$('cvs').style.display='block';
+ if(target==='pol')$('polq').style.display='block';
+ if(target==='cad')$('cadv').style.display='block';
+ if(target==='carro')$('carrov').style.display='block';
+ if(target==='cab')$('cabv').style.display='block';
+ if(target==='imp')$('impv').style.display='block';
+ if(target==='carpete')$('carpeteq').style.display='flex';
  calc();
 }
 Object.entries(categoryMeta).forEach(([target,meta])=>{
  const tile=document.createElement('button');tile.type='button';tile.className='service-category-card';tile.dataset.target=target;
- tile.innerHTML='<span class="service-category-icon">'+meta.icon+'</span><strong>'+meta.label+'</strong><small>'+meta.count+'</small>';
- tile.addEventListener('click',()=>showServiceCategory(target));serviceLauncher.appendChild(tile);
-});
-['sofa','col','cad','carro','pol'].forEach(target=>{
- const meta=categoryMeta[target],tab=document.createElement('button');tab.type='button';tab.dataset.target=target;
- tab.innerHTML='<span>'+meta.icon+'</span> '+meta.label;tab.addEventListener('click',()=>showServiceCategory(target));serviceTabs.appendChild(tab);
+ const icon=document.createElement('span');icon.className='service-category-icon';icon.textContent=meta.icon;
+ const name=document.createElement('strong');name.textContent=meta.label;
+ const count=document.createElement('small');count.textContent=meta.count;
+ tile.append(icon,name,count);tile.addEventListener('click',()=>showServiceCategory(target));serviceLauncher.appendChild(tile);
 });
 showServiceCategories();
 $('openServiceModal').addEventListener('click',()=>{serviceModal.classList.add('active');document.body.style.overflow='hidden';showServiceCategories();calc()});
@@ -182,7 +219,6 @@ $('serviceModalClose').addEventListener('click',closeServiceModal);
 $('serviceModalContinue').addEventListener('click',closeServiceModal);
 serviceModal.addEventListener('click',e=>{if(e.target===serviceModal)closeServiceModal()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&serviceModal.classList.contains('active'))closeServiceModal()});
-
 window.diasFechados=[];window.agendaAberta=true;async function verificarAgendaAberta(){try{const x=await getDoc(doc(db,'config','agenda'));const d=x.exists()?x.data():{};window.diasFechados=Array.isArray(d.diasFechados)?d.diasFechados:[];window.agendaAberta=d.aberta!==false;if(!window.agendaAberta){document.getElementById('agendaClosedOverlay').classList.add('active');document.querySelectorAll('button').forEach(b=>{if(b.id!=='new')b.disabled=true});}return window.agendaAberta}catch(e){console.error(e);return true}}
 window.agendaConfigReady=verificarAgendaAberta();
 function error(msg){$('err').textContent=msg;$('err').classList.add('active')}function clearError(){$('err').classList.remove('active')}
