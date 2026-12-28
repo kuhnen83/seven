@@ -40,6 +40,60 @@ body{margin:0;font-family:Arial,sans-serif;background:#eef4f9;color:#202124}.wra
 @media(max-width:700px){
   .content>.step.active,.content>#ok.active{min-height:calc(100svh - 110px)}
 }
+
+/* ===== Correção estrutural do modal de serviços ===== */
+.service-launcher{display:none}
+.service-modal{position:fixed!important;inset:0!important;z-index:10000!important;display:none;align-items:center!important;justify-content:center!important;padding:20px!important;background:rgba(7,20,39,.58)!important;box-sizing:border-box!important}
+.service-modal.active{display:flex!important}
+.service-modal-panel{display:flex!important;flex-direction:column!important;width:min(900px,100%)!important;max-height:min(90vh,850px)!important;overflow:hidden!important;background:#fff!important;border-radius:20px!important;box-shadow:0 24px 80px rgba(0,0,0,.28)!important}
+.service-modal-head{position:relative!important;display:grid!important;grid-template-columns:44px minmax(0,1fr)!important;grid-template-rows:auto auto auto!important;align-items:center!important;column-gap:12px!important;padding:19px 22px 14px!important;background:#fff!important;border-bottom:1px solid #edf1f5!important}
+.service-modal-close{position:static!important;grid-column:1!important;grid-row:1/3!important;width:42px!important;height:42px!important;padding:0!important;border-radius:11px!important;background:#edf1f5!important;color:#183653!important;font-size:27px!important;line-height:1!important}
+.service-modal-head h2{grid-column:2!important;grid-row:1!important;margin:0!important;color:#102b4b!important;font-size:21px!important;font-weight:850!important}
+.service-modal-head p{grid-column:2!important;grid-row:2!important;margin:4px 0 0!important;color:#7b8794!important;font-size:13px!important;font-weight:400!important}
+.service-progress{grid-column:1/3!important;grid-row:3!important;display:flex!important;gap:5px!important;height:4px!important;margin-top:16px!important}
+.service-progress span{display:block!important;flex:1!important;height:4px!important;border-radius:8px!important;background:#e3eaf2!important}
+.service-progress span:first-child{background:#2378e8!important}
+.service-modal-body{display:block!important;overflow-y:auto!important;min-height:150px!important;padding:18px 20px 20px!important;background:#f8fafc!important}
+.service-tabs{display:flex!important;gap:8px!important;overflow-x:auto!important;padding:0 0 15px!important;scrollbar-width:none!important}
+.service-tabs::-webkit-scrollbar{display:none!important}
+.service-tabs button{flex:0 0 auto!important;display:flex!important;align-items:center!important;gap:6px!important;padding:9px 13px!important;border:1px solid #dbe3ec!important;border-radius:999px!important;background:#fff!important;color:#64758a!important;font-size:12px!important;white-space:nowrap!important}
+.service-tabs button.active{background:#102b4b!important;border-color:#102b4b!important;color:#fff!important}
+.service-launcher{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:11px!important;width:100%!important;margin:0!important}
+.service-launcher .service-category-card{display:flex!important;flex-direction:column!important;align-items:flex-start!important;justify-content:flex-start!important;gap:7px!important;min-width:0!important;min-height:118px!important;padding:13px!important;border:1px solid #e0e7ef!important;border-radius:14px!important;background:#fff!important;color:#102b4b!important;text-align:left!important;box-shadow:0 4px 14px rgba(15,40,70,.06)!important}
+.service-category-icon{display:flex!important;align-items:center!important;justify-content:center!important;width:40px!important;height:40px!important;border-radius:11px!important;background:#edf4ff!important;color:#1766c5!important;font-size:22px!important}
+.service-category-card strong{font-size:14px!important;line-height:1.15!important;color:#102b4b!important}
+.service-category-card small{margin-top:auto!important;font-size:11px!important;color:#7b8795!important}
+.service-launcher .service-category-card:active{border-color:#2d7eea!important;background:#edf4ff!important}
+.service-back{display:none;margin:0 0 13px!important;padding:9px 13px!important;background:#edf3f9!important;color:#174d7b!important}
+.service-modal-body .service-mobile-grid{display:none!important;grid-template-columns:minmax(0,1fr)!important;width:100%!important;margin:0!important}
+.service-modal-body .service-mobile-grid .service-card{display:none!important;grid-column:1!important;margin:0!important;background:#fff!important;border:1px solid #dce6f1!important;border-radius:15px!important;overflow:hidden!important}
+.service-modal-body .service-mobile-grid .service-card.active-category{display:block!important;border-color:#b7cce5!important}
+.service-modal-body .service-mobile-grid .service-card.active-category>label{display:flex!important;flex-direction:row!important;align-items:center!important;gap:12px!important;min-height:70px!important;padding:12px 15px!important}
+.service-modal-body .service-mobile-grid .service-card.active-category .service-icon{flex:0 0 42px!important;width:42px!important;height:42px!important;margin:0!important}
+.service-modal-body .service-mobile-grid .service-card.active-category .service-name{font-size:17px!important}
+.service-modal-body .service-mobile-grid .service-card.active-category .service-count{margin-left:auto!important;padding:0!important}
+.service-modal-body .service-mobile-grid .service-card.active-category .variants,
+.service-modal-body .service-mobile-grid .service-card.active-category .qty{display:block!important;padding:12px 14px!important;margin:0!important}
+.service-modal-body .service-mobile-grid .service-card.active-category .variant{display:flex!important}
+.service-modal-footer{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:14px!important;padding:13px 20px!important;border-top:1px solid #e8edf2!important;background:#fff!important}
+.service-modal-total{display:flex!important;flex-direction:column!important;gap:3px!important}
+.service-modal-total small{font-size:10px!important;font-weight:800!important;letter-spacing:.08em!important;color:#7c8997!important}
+.service-modal-total strong{font-size:22px!important;font-weight:900!important;color:#102b4b!important}
+.service-modal-continue{min-width:150px!important;padding:13px 22px!important;border-radius:10px!important;background:#dce3eb!important;color:#536477!important}
+@media(max-width:700px){
+ .service-modal{align-items:flex-end!important;padding:0!important}
+ .service-modal-panel{width:100%!important;max-height:94svh!important;border-radius:20px 20px 0 0!important}
+ .service-modal-head{padding:14px 15px 12px!important}
+ .service-modal-head h2{font-size:19px!important}
+ .service-modal-body{padding:13px 12px 16px!important}
+ .service-launcher{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px!important}
+ .service-launcher .service-category-card{min-height:105px!important;padding:11px!important}
+ .service-tabs{gap:6px!important;padding-bottom:12px!important}
+ .service-tabs button{padding:8px 10px!important;font-size:11px!important}
+ .service-modal-footer{padding:11px 13px!important}
+ .service-modal-continue{min-width:125px!important}
+}
+
 </style>
 </head>
 <body>
@@ -139,11 +193,12 @@ const categoryMeta={
  sofa:{label:'Sofás',count:'13 opções',icon:'🛋️'},
  col:{label:'Colchões',count:'7 opções',icon:'🛏️'},
  cad:{label:'Cadeiras',count:'4 opções',icon:'🪑'},
- carro:{label:'Carro',count:'3 opções',icon:'🚗'},
- pol:{label:'Poltrona',count:'2 opções',icon:'🪑'},
- carpete:{label:'Carpete',count:'1 opção',icon:'🧹'},
+ pol:{label:'Poltronas',count:'2 opções',icon:'🪑'},
+ cad:{label:'Cadeiras e itens de bebê',count:'4 opções',icon:'🪑'},
+ carro:{label:'Carro',count:'4 opções',icon:'🚗'},
  cab:{label:'Cabeceira',count:'4 opções',icon:'🛏️'},
- imp:{label:'Impermeabilização',count:'4 opções',icon:'🛡️'}
+ imp:{label:'Impermeabilização',count:'4 opções',icon:'🛡️'},
+ carpete:{label:'Carpete',count:'R$ 49/m²',icon:'🧹'}
 };
 let selectedServiceCategory='';
 function showServiceCategories(){
