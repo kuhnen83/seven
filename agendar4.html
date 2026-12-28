@@ -40,6 +40,45 @@ body{margin:0;font-family:Arial,sans-serif;background:#eef4f9;color:#202124}.wra
 @media(max-width:700px){
   .content>.step.active,.content>#ok.active{min-height:calc(100svh - 110px)}
 }
+
+/* ===== Seletor de serviços em pop-up: fluxo por categoria ===== */
+#serviceModal{display:none;position:fixed;inset:0;z-index:5000;background:rgba(5,15,32,.68);align-items:center;justify-content:center;padding:14px;box-sizing:border-box;overflow-y:auto}
+#serviceModal.active{display:flex}
+#serviceModal .service-modal-panel{width:min(780px,100%);max-height:min(92vh,900px);background:#fff;border-radius:18px;box-shadow:0 22px 70px #0005;display:flex;flex-direction:column;overflow:hidden}
+#serviceModal .service-modal-head{position:relative;background:#0b1f42;color:#fff;padding:20px 22px 14px;flex:0 0 auto}
+#serviceModal .service-modal-head h2{margin:0 42px 5px 0;font-size:22px}
+#serviceModal .service-modal-head p{margin:0;color:#dce8fa;font-size:13px}
+#serviceModal .service-modal-close{position:absolute;right:14px;top:12px;width:38px;height:38px;padding:0;border-radius:50%;background:#ffffff20;color:#fff;font-size:27px;line-height:1}
+#serviceModal .service-progress{display:flex;gap:5px;margin-top:15px}
+#serviceModal .service-progress span{height:4px;flex:1;border-radius:5px;background:#ffffff40}
+#serviceModal .service-progress span:first-child{background:#fff}
+#serviceModal .service-modal-body{padding:16px;overflow-y:auto;min-height:150px;flex:1 1 auto}
+#serviceModal .service-launcher{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:0;width:100%}
+#serviceModal .service-category-card{min-width:0;min-height:112px;padding:14px 10px;background:#fff;border:1px solid #dce6f1;border-radius:13px;color:#0b1f42;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:6px;text-align:left;box-shadow:0 3px 12px #0b17300b}
+#serviceModal .service-category-card:hover{border-color:#2d7eea;background:#f7faff}
+#serviceModal .service-category-icon{width:34px;height:34px;border-radius:10px;background:#eef4ff;display:flex;align-items:center;justify-content:center;font-size:20px}
+#serviceModal .service-category-card strong{font-size:14px;line-height:1.15}
+#serviceModal .service-category-card small{margin-top:auto;color:#718096;font-size:11px}
+#serviceModal .service-back{display:none;margin:0 0 12px;padding:9px 12px;background:#edf3fa;color:#0b1f42;border-radius:9px;align-self:flex-start}
+#serviceModal.mode-categories #serviceLauncher{display:grid!important}
+#serviceModal.mode-detail #serviceLauncher{display:none!important}
+#s1 #serviceModal.mode-categories .service-mobile-grid{display:none!important}
+#s1 #serviceModal.mode-detail .service-mobile-grid{display:grid!important;grid-template-columns:minmax(0,1fr)!important;width:100%!important;margin:0!important;gap:10px!important}
+#serviceModal .service-mobile-grid .service-card{display:none!important;grid-column:1/-1!important;width:100%!important}
+#serviceModal.mode-detail .service-mobile-grid .service-card.active-category{display:block!important}
+#serviceModal.mode-detail .service-mobile-grid .service-card.active-category>label{min-height:58px!important}
+#serviceModal.mode-detail .service-mobile-grid .service-card.active-category .variants{display:block;margin:0 10px 12px!important}
+#serviceModal.mode-detail .service-mobile-grid .service-card.active-category .qty{margin:0 10px 12px!important}
+#serviceModal.mode-detail .service-mobile-grid .service-card.active-category .carpete-box{display:flex!important}
+#serviceModal .service-modal-footer{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 16px;border-top:1px solid #e4eaf1;background:#fff;flex:0 0 auto}
+#serviceModal .service-modal-total{display:flex;flex-direction:column;gap:3px;color:#0b1f42}
+#serviceModal .service-modal-total small{font-size:10px;font-weight:800;letter-spacing:1px;color:#718096}
+#serviceModal .service-modal-total strong{font-size:21px}
+#serviceModal .service-modal-continue{background:#0b1f42;color:#fff;min-width:145px}
+#serviceModal .service-modal-continue:disabled{opacity:.45;cursor:not-allowed}
+#serviceModal .service-modal-continue.ready{background:#20a45a}
+@media(max-width:700px){#serviceModal{padding:8px;align-items:center}#serviceModal .service-modal-panel{max-height:94vh;border-radius:15px}#serviceModal .service-modal-head{padding:17px 16px 12px}#serviceModal .service-modal-body{padding:12px}#serviceModal .service-launcher{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}#serviceModal .service-category-card{min-height:98px;padding:11px 10px}#serviceModal .service-category-card strong{font-size:13px}#serviceModal .service-modal-footer{padding:11px 12px}#serviceModal .service-modal-total strong{font-size:19px}#serviceModal .service-modal-continue{min-width:125px}}
+
 </style>
 </head>
 <body>
@@ -143,25 +182,26 @@ const categoryMeta={
  carpete:{label:'Carpete',count:'R$ 49/m²',icon:'🧹'}
 };
 function showServiceCategories(){
- serviceLauncher.style.display='grid';serviceBack.style.display='none';serviceGrid.style.display='none';
- serviceGrid.querySelectorAll('.service-card').forEach(c=>c.classList.remove('active-category'));
+ serviceModal.classList.remove('mode-detail');
+ serviceModal.classList.add('mode-categories');
+ serviceBack.style.display='none';
+ serviceGrid.querySelectorAll('.service-card').forEach(card=>card.classList.remove('active-category'));
  $('serviceModalTitle').textContent='Monte seu pedido';
 }
 function showServiceCategory(target){
  const check=$(target),card=check?.closest('.service-card');
  if(!card)return;
- serviceLauncher.style.display='none';serviceBack.style.display='inline-flex';serviceGrid.style.display='grid';
- serviceGrid.querySelectorAll('.service-card').forEach(c=>c.classList.toggle('active-category',c===card));
+ serviceModal.classList.remove('mode-categories');
+ serviceModal.classList.add('mode-detail');
+ serviceBack.style.display='inline-flex';
+ serviceGrid.querySelectorAll('.service-card').forEach(item=>item.classList.toggle('active-category',item===card));
  $('serviceModalTitle').textContent=categoryMeta[target]?.label||'Monte seu pedido';
  if(check&&!check.checked){check.checked=true;check.dispatchEvent(new Event('change',{bubbles:true}));}
- if(target==='sofa')$('svs').style.display='block';
- if(target==='col')$('cvs').style.display='block';
- if(target==='pol')$('polq').style.display='block';
- if(target==='cad')$('cadv').style.display='block';
- if(target==='carro')$('carrov').style.display='block';
- if(target==='cab')$('cabv').style.display='block';
- if(target==='imp')$('impv').style.display='block';
- if(target==='carpete')$('carpeteq').style.display='flex';
+ else {
+  const variantIds={sofa:'svs',col:'cvs',pol:'polq',cad:'cadv',carro:'carrov',cab:'cabv',imp:'impv',carpete:'carpeteq'};
+  const variants=$(variantIds[target]);
+  if(variants)variants.style.display=target==='carpete'?'flex':'block';
+ }
  calc();
 }
 Object.entries(categoryMeta).forEach(([target,meta])=>{
