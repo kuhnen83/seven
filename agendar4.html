@@ -40,6 +40,59 @@ body{margin:0;font-family:Arial,sans-serif;background:#eef4f9;color:#202124}.wra
 @media(max-width:700px){
   .content>.step.active,.content>#ok.active{min-height:calc(100svh - 110px)}
 }
+
+/* Ajuste pontual: cada opção, preço e quantidade na mesma linha */
+#s1 .service-mobile-grid .variant.multi-qty-item{
+  display:flex!important;
+  flex-direction:row!important;
+  align-items:center!important;
+  justify-content:space-between!important;
+  flex-wrap:nowrap!important;
+  gap:10px!important;
+}
+#s1 .service-mobile-grid .variant.multi-qty-item>label{
+  display:flex!important;
+  flex:1 1 auto!important;
+  flex-direction:column!important;
+  align-items:flex-start!important;
+  justify-content:center!important;
+  min-width:0!important;
+  margin:0!important;
+  gap:3px!important;
+}
+#s1 .service-mobile-grid .variant.multi-qty-item>label>span{
+  display:block!important;
+  width:auto!important;
+}
+#s1 .service-mobile-grid .variant.multi-qty-item .item-qty{
+  display:flex!important;
+  flex:0 0 auto!important;
+  flex-direction:row!important;
+  align-items:center!important;
+  justify-content:flex-end!important;
+  gap:5px!important;
+  width:auto!important;
+  margin:0!important;
+  padding:0!important;
+}
+#s1 .service-mobile-grid .variant.multi-qty-item .item-qty-value{
+  width:38px!important;
+  min-width:38px!important;
+  padding:7px 2px!important;
+  text-align:center!important;
+}
+#s1 .service-mobile-grid .variant.multi-qty-item .qty-minus,
+#s1 .service-mobile-grid .variant.multi-qty-item .qty-plus{
+  min-width:29px!important;
+  padding:7px 9px!important;
+}
+@media(max-width:380px){
+  #s1 .service-mobile-grid .variant.multi-qty-item{gap:5px!important;padding:7px!important}
+  #s1 .service-mobile-grid .variant.multi-qty-item .item-qty-value{width:32px!important;min-width:32px!important}
+  #s1 .service-mobile-grid .variant.multi-qty-item .qty-minus,
+  #s1 .service-mobile-grid .variant.multi-qty-item .qty-plus{min-width:26px!important;padding:6px 7px!important}
+}
+
 </style>
 </head>
 <body>
