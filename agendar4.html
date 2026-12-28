@@ -40,6 +40,38 @@ body{margin:0;font-family:Arial,sans-serif;background:#eef4f9;color:#202124}.wra
 @media(max-width:700px){
   .content>.step.active,.content>#ok.active{min-height:calc(100svh - 110px)}
 }
+
+/* ===== Opções com quantidade em layout vertical ===== */
+#s1 .service-mobile-grid .variant.multi-qty-item{
+ display:flex!important;
+ flex-direction:column!important;
+ align-items:stretch!important;
+ gap:8px!important;
+ padding:11px 12px!important;
+}
+#s1 .service-mobile-grid .variant.multi-qty-item>label{
+ display:flex!important;
+ flex-direction:column!important;
+ align-items:flex-start!important;
+ justify-content:flex-start!important;
+ gap:5px!important;
+ width:100%!important;
+ margin:0!important;
+}
+#s1 .service-mobile-grid .variant.multi-qty-item>label>span{
+ display:block!important;
+ width:100%!important;
+}
+#s1 .service-mobile-grid .variant.multi-qty-item .item-qty{
+ display:flex!important;
+ flex-direction:row!important;
+ align-items:center!important;
+ justify-content:flex-start!important;
+ gap:8px!important;
+ width:100%!important;
+ margin:0!important;
+}
+
 </style>
 </head>
 <body>
